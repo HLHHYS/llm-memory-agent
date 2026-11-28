@@ -1,4 +1,4 @@
-"""exp0-baseline：读取 data/ 下的对话与问答，实测贪心固化的 token 消耗与精度。
+"""exp0-baseline：读取 data/ 下的实验输入，实测贪心固化的 token 消耗与精度。
 
 数据优先级：data/longmemeval_subset.json > data/sample_input.json
 运行方式（在仓库根目录）：
@@ -21,33 +21,46 @@ def is_correct(question: str, expected: str, answer: str) -> bool:
 
 
 def main() -> None:
-    conversation, qa, source = resolve_input()
+    scenarios, source = resolve_input()
     cfg = load_config()
     client = make_client(cfg)
     embedder = make_embedder(cfg["embedding_model"])
-    memory = GreedyMemory(client, cfg["model"], embedder)
 
-    for turn in conversation:
-        memory.add_turn(turn)
-
+    totals = {
+        "build_tokens": 0,
+        "query_tokens": 0,
+        "llm_calls_build": 0,
+        "llm_calls_query": 0,
+        "num_facts": 0,
+    }
     correct = 0
+    total_questions = 0
     answers = []
-    for item in qa:
-        question, expected = item["question"], item["answer"]
-        answer = memory.query(question)
-        ok = is_correct(question, expected, answer)
-        correct += int(ok)
-        answers.append(
-            {
-                "question": question,
-                "expected": expected,
-                "answer": answer,
-                "correct": ok,
-            }
-        )
-    precision = 100.0 * correct / len(qa)
 
-    stats = memory.stats()
+    for scenario in scenarios:
+        memory = GreedyMemory(client, cfg["model"], embedder)
+        for turn in scenario["conversation"]:
+            memory.add_turn(turn)
+        for item in scenario["qa"]:
+            question, expected = item["question"], item["answer"]
+            answer = memory.query(question)
+            ok = is_correct(question, expected, answer)
+            correct += int(ok)
+            total_questions += 1
+            answers.append(
+                {
+                    "id": scenario["id"],
+                    "question": question,
+                    "expected": expected,
+                    "answer": answer,
+                    "correct": ok,
+                }
+            )
+        stats = memory.stats()
+        for key in ("build_tokens", "query_tokens", "llm_calls_build", "llm_calls_query", "num_facts"):
+            totals[key] += stats[key]
+
+    precision = 100.0 * correct / total_questions
     out_dir = Path("experiments/exp0-baseline")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "answers.json").write_text(
@@ -61,6 +74,7 @@ def main() -> None:
                 "top_k": 5,
                 "temperature": 0.0,
                 "data": source,
+                "scenarios": len(scenarios),
             },
             ensure_ascii=False,
             indent=2,
@@ -73,19 +87,23 @@ def main() -> None:
             experiment="exp0-baseline",
             baseline=True,
             compared_to="",
-            build_tokens=stats["build_tokens"],
-            query_tokens=stats["query_tokens"],
+            build_tokens=totals["build_tokens"],
+            query_tokens=totals["query_tokens"],
             precision=round(precision, 2),
-            llm_calls_build=stats["llm_calls_build"],
-            llm_calls_query=stats["llm_calls_query"],
-            notes=f"greedy consolidation, {stats['num_facts']} facts, data={source}",
+            llm_calls_build=totals["llm_calls_build"],
+            llm_calls_query=totals["llm_calls_query"],
+            notes=(
+                f"greedy consolidation, {len(scenarios)} scenarios, "
+                f"{totals['num_facts']} facts, data={source}"
+            ),
         ),
     )
     print(
         json.dumps(
             {
                 "data": source,
-                "stats": stats,
+                "scenarios": len(scenarios),
+                "totals": totals,
                 "precision": precision,
                 "answers": answers,
             },
