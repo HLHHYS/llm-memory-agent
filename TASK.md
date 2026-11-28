@@ -52,6 +52,18 @@
 - `exp3-compress`：结构化压缩（事实三元组 + 去重合并）；
 - （可选）`exp4-retrieval`：检索 top-k / rerank。
 
+## 参照基线（来自题目 PDF 的数据表）
+
+题目在 LongMemEval-S 上、用 GPT-4.1-mini 后端测过现有 SOTA 系统：
+
+- Mem0、A-Mem：构建阶段 token 消耗巨大（均超过 1200K）；
+- Full Context：无构建开销，但查询 token 极高、且长上下文下精度下降。
+
+我们的目标是"构建 token 相对 SOTA 降 50%、查询 token 不额外增加、精度提升 20%"。
+
+注意：我们后端用 DeepSeek，绝对 token 数与题目表格（GPT-4.1-mini）不可直接比，
+但统计口径一致；报告中需注明后端差异。
+
 ## 交付物
 
 - 仓库：代码、实验数据、指标、报告全部入库；
