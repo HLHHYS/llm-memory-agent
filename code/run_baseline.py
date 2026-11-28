@@ -22,7 +22,7 @@ from metrics import Metrics, save_metrics
 
 
 def substring_match(expected: str, answer: str) -> bool:
-    return expected.lower() in answer.lower()
+    return str(expected).lower() in str(answer).lower()
 
 
 def main() -> None:
@@ -52,7 +52,8 @@ def main() -> None:
         facts_dump.append({"id": scenario["id"], "facts": memory.facts})
 
         for item in scenario["qa"]:
-            question, expected = item["question"], item["answer"]
+            question = str(item["question"])
+            expected = str(item["answer"])
             answer = memory.query(question)
             ok, jt = judge_correct(client, cfg["model"], question, expected, answer)
             correct += int(ok)
