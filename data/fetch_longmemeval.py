@@ -1,40 +1,48 @@
-"""LongMemEval 主仓库里的 longmemeval_s/m/oracle 是子模块指针，
-真正数据在这三个子仓库里。本脚本列出它们的文件，供后续精准下载。
+"""下载 LongMemEval-S（cleaned 版）的单个 JSON 文件并打印结构。
 
 用法（在仓库根目录）：
     python data/fetch_longmemeval.py
+
+文件较大（数百 MB 量级），下载需要一些时间，请耐心等待。
 """
 
 from __future__ import annotations
 
+import json
+import shutil
 import sys
+from pathlib import Path
 
-SUBMODULE_REPOS = [
-    "xiaowu0162/longmemeval_s",
-    "xiaowu0162/longmemeval_m",
-    "xiaowu0162/longmemeval_oracle",
-]
+REPO_ID = "xiaowu0162/longmemeval-cleaned"
+FILENAME = "longmemeval_s_cleaned.json"
 
 
 def main() -> None:
     try:
-        from huggingface_hub import list_repo_files
+        from huggingface_hub import hf_hub_download
     except ImportError:
         print("请先安装：pip install huggingface_hub")
         sys.exit(1)
 
-    for repo_id in SUBMODULE_REPOS:
-        print(f"\n===== {repo_id} =====")
-        try:
-            files = list(list_repo_files(repo_id, repo_type="dataset"))
-        except Exception as exc:  # noqa: BLE001
-            print(f"  列出失败：{exc}")
-            continue
-        print(f"  共 {len(files)} 个文件")
-        for f in files[:80]:
-            print("  -", f)
+    print(f"正在下载 {REPO_ID}/{FILENAME}（文件较大，请耐心等待）……")
+    local = hf_hub_download(REPO_ID, FILENAME, repo_type="dataset")
+    out = Path("data/longmemeval_s_cleaned.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(local, out)
+    print(f"已保存到 {out}（{out.stat().st_size / 1e6:.1f} MB）")
 
-    print("\n请把上面三个仓库的文件列表发我，我据此写下载+转换脚本。")
+    data = json.loads(out.read_text(encoding="utf-8"))
+    print(f"实例数量：{len(data)}")
+    example = data[0]
+    print("实例字段：", list(example.keys()))
+    print("question_id:", example.get("question_id"))
+    print("question_type:", example.get("question_type"))
+    print("question:", str(example.get("question"))[:100])
+    print("answer:", str(example.get("answer"))[:100])
+    print("haystack 会话数：", len(example.get("haystack_sessions", [])))
+    if example.get("haystack_sessions"):
+        print("首个会话轮数：", len(example["haystack_sessions"][0]))
+        print("首轮样例：", example["haystack_sessions"][0][0])
 
 
 if __name__ == "__main__":
