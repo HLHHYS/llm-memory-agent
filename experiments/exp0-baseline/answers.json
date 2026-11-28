@@ -1,17 +1,23 @@
 [
   {
-    "question": "What is the user's name?",
-    "expected": "alice",
-    "answer": "Alice"
+    "id": "e47becba",
+    "question": "What degree did I graduate with?",
+    "expected": "Business Administration",
+    "answer": "Business Administration.",
+    "correct": true
   },
   {
-    "question": "Which city is the user moving to?",
-    "expected": "beijing",
-    "answer": "Beijing"
+    "id": "118b2229",
+    "question": "How long is my daily commute to work?",
+    "expected": "45 minutes each way",
+    "answer": "45 minutes each way.",
+    "correct": true
   },
   {
-    "question": "What coffee does the user like?",
-    "expected": "flat white",
-    "answer": "The user's favorite coffee is a flat white with no sugar."
+    "id": "51a45a95",
+    "question": "Where did I redeem a $5 coupon on coffee creamer?",
+    "expected": "Target",
+    "answer": "The memory facts say the user redeemed a $5 coupon on coffee creamer last Sunday, but they do not specify where it was redeemed.  \nunknown",
+    "correct": false
   }
 ]
