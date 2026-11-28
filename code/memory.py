@@ -25,10 +25,18 @@ QUERY_SYSTEM = (
 class GreedyMemory:
     """每来一轮都调用 LLM 抽取事实并入库，查询时检索 top-k 后再调用 LLM 作答。"""
 
-    def __init__(self, client, model: str, embedder):
+    def __init__(
+        self,
+        client,
+        model: str,
+        embedder,
+        novelty_threshold: float | None = None,
+    ):
         self.client = client
         self.model = model
         self.embedder = embedder
+        self.novelty_threshold = novelty_threshold
+        self.skipped_turns = 0
         self.facts: list[str] = []
         self.fact_emb: np.ndarray | None = None
 
@@ -40,6 +48,16 @@ class GreedyMemory:
         self.llm_calls_query = 0
 
     def add_turn(self, text: str) -> None:
+        # 新颖性触发：若本轮内容与已有记忆高度重复，则跳过 LLM 抽取。
+        if self.novelty_threshold is not None and self.facts:
+            emb = np.asarray(self.embedder.encode([text])[0], dtype="float32")
+            emb = emb / (np.linalg.norm(emb) + 1e-9)
+            normed = self.fact_emb / (
+                np.linalg.norm(self.fact_emb, axis=1, keepdims=True) + 1e-9
+            )
+            if float((normed @ emb).max()) >= self.novelty_threshold:
+                self.skipped_turns += 1
+                return
         messages = [
             {"role": "system", "content": EXTRACT_SYSTEM},
             {"role": "user", "content": text},
@@ -100,4 +118,5 @@ class GreedyMemory:
             "llm_calls_build": self.llm_calls_build,
             "llm_calls_query": self.llm_calls_query,
             "num_facts": len(self.facts),
+            "skipped_turns": self.skipped_turns,
         }
