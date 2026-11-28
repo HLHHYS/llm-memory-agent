@@ -1,0 +1,11 @@
+{
+  "experiment": "exp0-baseline",
+  "baseline": true,
+  "compared_to": "",
+  "build_tokens": 405,
+  "query_tokens": 280,
+  "precision": 100.0,
+  "llm_calls_build": 5,
+  "llm_calls_query": 3,
+  "notes": "greedy consolidation, 5 facts"
+}

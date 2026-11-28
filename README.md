@@ -7,6 +7,7 @@
 
 ```
 code/         # 基线、各优化变体、指标工具
+data/         # 实验输入：对话 + 问答对（示例或 LongMemEval 子集）
 experiments/  # 每个实验一个目录：config.json + metrics.json + 图
 results/      # 汇总对比表
 reports/      # 阶段笔记与 AI 探索日志

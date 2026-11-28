@@ -1,0 +1,17 @@
+[
+  {
+    "question": "What is the user's name?",
+    "expected": "alice",
+    "answer": "Alice"
+  },
+  {
+    "question": "Which city is the user moving to?",
+    "expected": "beijing",
+    "answer": "Beijing"
+  },
+  {
+    "question": "What coffee does the user like?",
+    "expected": "flat white",
+    "answer": "The user's favorite coffee is a flat white with no sugar."
+  }
+]

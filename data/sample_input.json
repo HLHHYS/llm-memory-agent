@@ -1,0 +1,14 @@
+{
+  "conversation": [
+    "User: My name is Alice, I live in Shanghai and I love hiking.",
+    "Assistant: Nice to meet you Alice! I'll remember that.",
+    "User: Next month I am moving to Beijing for work.",
+    "Assistant: Got it, that's a big move.",
+    "User: My favorite coffee is a flat white, no sugar."
+  ],
+  "qa": [
+    {"question": "What is the user's name?", "answer": "alice"},
+    {"question": "Which city is the user moving to?", "answer": "beijing"},
+    {"question": "What coffee does the user like?", "answer": "flat white"}
+  ]
+}

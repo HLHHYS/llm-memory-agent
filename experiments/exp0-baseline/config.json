@@ -1,0 +1,6 @@
+{
+  "model": "deepseek-chat",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "top_k": 5,
+  "temperature": 0.0
+}
