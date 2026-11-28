@@ -2,10 +2,10 @@
   "experiment": "exp0-baseline",
   "baseline": true,
   "compared_to": "",
-  "build_tokens": 423559,
-  "query_tokens": 412,
-  "precision": 66.67,
-  "llm_calls_build": 1564,
-  "llm_calls_query": 3,
-  "notes": "greedy consolidation, 3 scenarios, 1184 facts, data=longmemeval_subset.json"
+  "build_tokens": 2092703,
+  "query_tokens": 2286,
+  "precision": 40.0,
+  "llm_calls_build": 7353,
+  "llm_calls_query": 15,
+  "notes": "greedy consolidation, 15 scenarios, 6136 facts, data=longmemeval_subset.json, LLM-judge scoring"
 }
