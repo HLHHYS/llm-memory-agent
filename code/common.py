@@ -65,3 +65,34 @@ def chat(
         prompt_tokens=usage.prompt_tokens,
         completion_tokens=usage.completion_tokens,
     )
+
+
+JUDGE_SYSTEM = (
+    "You are an exacting grader. Decide whether the candidate answer is correct "
+    "for the question, given the reference answer. Correct means the candidate "
+    "contains the same key information (ignore wording, length, and formatting). "
+    "Reply with exactly one word: YES or NO."
+)
+
+
+def judge_correct(
+    client: OpenAI,
+    model: str,
+    question: str,
+    reference: str,
+    candidate: str,
+) -> tuple[bool, int]:
+    """LLM 判分。返回 (是否正确, 本次判分消耗的 token)。"""
+    messages = [
+        {"role": "system", "content": JUDGE_SYSTEM},
+        {
+            "role": "user",
+            "content": (
+                f"Question: {question}\n"
+                f"Reference answer: {reference}\n"
+                f"Candidate answer: {candidate}"
+            ),
+        },
+    ]
+    result = chat(client, model, messages, temperature=0.0)
+    return result.text.strip().upper().startswith("YES"), result.total_tokens

@@ -10,13 +10,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from common import load_config, make_client, make_embedder
+from common import (
+    judge_correct,
+    load_config,
+    make_client,
+    make_embedder,
+)
 from data_loader import resolve_input
 from memory import GreedyMemory
 from metrics import Metrics, save_metrics
 
 
-def is_correct(question: str, expected: str, answer: str) -> bool:
+def substring_match(expected: str, answer: str) -> bool:
     return expected.lower() in answer.lower()
 
 
@@ -33,20 +38,27 @@ def main() -> None:
         "llm_calls_query": 0,
         "num_facts": 0,
     }
+    judge_tokens = 0
+    judge_calls = 0
     correct = 0
     total_questions = 0
     answers = []
+    facts_dump = []
 
     for scenario in scenarios:
         memory = GreedyMemory(client, cfg["model"], embedder)
         for turn in scenario["conversation"]:
             memory.add_turn(turn)
+        facts_dump.append({"id": scenario["id"], "facts": memory.facts})
+
         for item in scenario["qa"]:
             question, expected = item["question"], item["answer"]
             answer = memory.query(question)
-            ok = is_correct(question, expected, answer)
+            ok, jt = judge_correct(client, cfg["model"], question, expected, answer)
             correct += int(ok)
             total_questions += 1
+            judge_calls += 1
+            judge_tokens += jt
             answers.append(
                 {
                     "id": scenario["id"],
@@ -54,10 +66,18 @@ def main() -> None:
                     "expected": expected,
                     "answer": answer,
                     "correct": ok,
+                    "substring_match": substring_match(expected, answer),
                 }
             )
+
         stats = memory.stats()
-        for key in ("build_tokens", "query_tokens", "llm_calls_build", "llm_calls_query", "num_facts"):
+        for key in (
+            "build_tokens",
+            "query_tokens",
+            "llm_calls_build",
+            "llm_calls_query",
+            "num_facts",
+        ):
             totals[key] += stats[key]
 
     precision = 100.0 * correct / total_questions
@@ -65,6 +85,9 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "answers.json").write_text(
         json.dumps(answers, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (out_dir / "facts.json").write_text(
+        json.dumps(facts_dump, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (out_dir / "config.json").write_text(
         json.dumps(
@@ -75,6 +98,9 @@ def main() -> None:
                 "temperature": 0.0,
                 "data": source,
                 "scenarios": len(scenarios),
+                "judge": cfg["model"],
+                "judge_calls": judge_calls,
+                "judge_tokens": judge_tokens,
             },
             ensure_ascii=False,
             indent=2,
@@ -94,7 +120,7 @@ def main() -> None:
             llm_calls_query=totals["llm_calls_query"],
             notes=(
                 f"greedy consolidation, {len(scenarios)} scenarios, "
-                f"{totals['num_facts']} facts, data={source}"
+                f"{totals['num_facts']} facts, data={source}, LLM-judge scoring"
             ),
         ),
     )
@@ -105,6 +131,8 @@ def main() -> None:
                 "scenarios": len(scenarios),
                 "totals": totals,
                 "precision": precision,
+                "judge_calls": judge_calls,
+                "judge_tokens": judge_tokens,
                 "answers": answers,
             },
             ensure_ascii=False,
