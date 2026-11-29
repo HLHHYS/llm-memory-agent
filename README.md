@@ -26,3 +26,7 @@ reproduce.ps1 # 一键复现入口
 5. 一键复现：`./reproduce.ps1`
 
 > 当前 `run_baseline.py` 用一段示例对话做冒烟测试；正式评测数据（LongMemEval-S 子集）在下一阶段接入。
+
+## 课程报告
+
+完整课程报告见 [docs/course-report.md](docs/course-report.md)。
