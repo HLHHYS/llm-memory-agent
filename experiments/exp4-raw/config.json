@@ -1,0 +1,13 @@
+{
+  "model": "deepseek-chat",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "top_k": 5,
+  "temperature": 0.0,
+  "data": "longmemeval_subset.json",
+  "scenarios": 15,
+  "judge": "deepseek-chat",
+  "judge_calls": 15,
+  "judge_tokens": 1971,
+  "skipped_turns": 0,
+  "notes_extra": "raw retrieval, top_k=10"
+}

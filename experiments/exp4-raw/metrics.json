@@ -1,0 +1,11 @@
+{
+  "experiment": "exp4-raw",
+  "baseline": false,
+  "compared_to": "exp0-baseline",
+  "build_tokens": 0,
+  "query_tokens": 32121,
+  "precision": 33.33,
+  "llm_calls_build": 0,
+  "llm_calls_query": 15,
+  "notes": "raw retrieval, top_k=10, 15 scenarios, 7353 facts, data=longmemeval_subset.json, LLM-judge scoring"
+}

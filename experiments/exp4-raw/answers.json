@@ -1,0 +1,122 @@
+[
+  {
+    "id": "6a1eabeb",
+    "question": "What was my personal best time in the charity 5K run?",
+    "expected": "25 minutes and 50 seconds (or 25:50)",
+    "answer": "27:12",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "6aeb4375",
+    "question": "How many Korean restaurants have I tried in my city?",
+    "expected": "four",
+    "answer": "Based on the conversation excerpts, the user says: \"I've tried four different ones so far\" in one message, but also says \"I've tried three different ones recently\" in another. The excerpts do not provide a single consistent number, so the answer cannot be determined from the provided text.\n\nunknown",
+    "correct": false,
+    "substring_match": true
+  },
+  {
+    "id": "830ce83f",
+    "question": "Where did Rachel move to after her recent relocation?",
+    "expected": "the suburbs",
+    "answer": "Chicago.",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "0a995998",
+    "question": "How many items of clothing do I need to pick up or return from a store?",
+    "expected": "3",
+    "answer": "Based on the conversation excerpts, you need to pick up or return **2** items:\n\n1. A pair of boots from Zara (exchanged on 2/5, still need to pick up the new pair)\n2. Your dry cleaning (the navy blue blazer)",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "6d550036",
+    "question": "How many projects have I led or am currently leading?",
+    "expected": "2",
+    "answer": "Based on the conversation excerpts, the user mentions being promoted to senior software engineer three months ago and leading a team of five engineers, and references completing \"that high-priority project\" two months ahead of time. However, the excerpts do not state a total number of projects the user has led or is currently leading.\n\nunknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "gpt4_59c863d7",
+    "question": "How many model kits have I worked on or bought?",
+    "expected": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+    "answer": "Based on the conversation excerpts, the user mentions:\n\n1. A **Revell F-15 Eagle** kit that they finished (worked on).\n2. A **1/72 scale B-29 bomber** kit that they got at a model show.\n3. A **1/24 scale '69 Camaro** kit that they also got at the model show.\n\nThat totals **3 model kits** worked on or bought.",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "7161e7e2",
+    "question": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+    "expected": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+    "answer": "Based on the conversation excerpts, the rotation for Admon on a Sunday was the **8 am - 4 pm (Day Shift)**.",
+    "correct": true,
+    "substring_match": false
+  },
+  {
+    "id": "c4f10528",
+    "question": "I'm planning to visit Bandung again and I was wondering if you could remind me of the name of that restaurant in Cihampelas Walk that serves a great Nasi Goreng?",
+    "expected": "Miss Bee Providore",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "89527b6b",
+    "question": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+    "expected": "The Plesiosaur had a blue scaly body.",
+    "answer": "Based on the conversation excerpts, the Plesiosaur image description states: \"The Plesiosaur has a blue scaly body.\"",
+    "correct": true,
+    "substring_match": false
+  },
+  {
+    "id": "8a2466db",
+    "question": "Can you recommend some resources where I can learn more about video editing?",
+    "expected": "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.",
+    "answer": "Based on the conversation excerpts, the first assistant response recommends these resources for learning more about video editing with Adobe Premiere Pro:\n\n- Adobe Premiere Pro's official documentation and tutorials\n- YouTube channels like Premiere Bro, Video Copilot, and Adobe Creative Cloud\n- Online courses on platforms like Udemy, LinkedIn Learning, and Skillshare\n- Premiere Pro communities and forums, such as Reddit's r/premierepro and Adobe's Premiere Pro forum",
+    "correct": true,
+    "substring_match": false
+  },
+  {
+    "id": "06878be2",
+    "question": "Can you suggest some accessories that would complement my current photography setup?",
+    "expected": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "75832dbd",
+    "question": "Can you recommend some recent publications or conferences that I might find interesting?",
+    "expected": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "e47becba",
+    "question": "What degree did I graduate with?",
+    "expected": "Business Administration",
+    "answer": "Business Administration",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "118b2229",
+    "question": "How long is my daily commute to work?",
+    "expected": "45 minutes each way",
+    "answer": "45 minutes each way.",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "51a45a95",
+    "question": "Where did I redeem a $5 coupon on coffee creamer?",
+    "expected": "Target",
+    "answer": "Based on the conversation excerpts, you redeemed the $5 coupon on coffee creamer on **Sunday** (last Sunday), but the excerpts do not specify where you redeemed it.",
+    "correct": false,
+    "substring_match": false
+  }
+]
