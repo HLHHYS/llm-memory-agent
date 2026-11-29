@@ -46,6 +46,7 @@ def run_pipeline(
         memory = memory_factory(client, cfg["model"], embedder)
         for turn in scenario["conversation"]:
             memory.add_turn(turn)
+        memory.flush()
         facts_dump.append({"id": scenario["id"], "facts": memory.facts})
 
         for item in scenario["qa"]:

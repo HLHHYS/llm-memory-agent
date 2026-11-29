@@ -27,19 +27,30 @@ def main() -> None:
         action="store_true",
         help="标记为基线实验",
     )
+    parser.add_argument(
+        "--batch",
+        type=int,
+        default=None,
+        help="每 K 轮合并成一次抽取调用（批量固化）",
+    )
     args = parser.parse_args()
 
     def factory(client, model, embedder):
         return GreedyMemory(
-            client, model, embedder, novelty_threshold=args.gate
+            client,
+            model,
+            embedder,
+            novelty_threshold=args.gate,
+            batch_size=args.batch,
         )
 
     compared_to = "" if args.baseline else "exp0-baseline"
-    notes_extra = (
-        "greedy consolidation"
-        if args.gate is None
-        else f"novelty gate={args.gate}"
-    )
+    if args.gate is not None:
+        notes_extra = f"novelty gate={args.gate}"
+    elif args.batch is not None:
+        notes_extra = f"batch size={args.batch}"
+    else:
+        notes_extra = "greedy consolidation"
     run_pipeline(
         experiment_name=args.experiment,
         memory_factory=factory,

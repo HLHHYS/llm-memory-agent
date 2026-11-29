@@ -1,7 +1,4 @@
-"""贪心固化记忆基线（复现 Mem0 类系统的 eager consolidation 逻辑）。
-
-后续实验（触发式、批量、压缩）都在这个类的基础上做变体。
-"""
+"""记忆实现：贪心固化 + 可选的新颖性门控 / 批量固化。"""
 
 from __future__ import annotations
 
@@ -10,8 +7,8 @@ import numpy as np
 from common import chat
 
 EXTRACT_SYSTEM = (
-    "You are a memory extractor. From the user's message, extract only the "
-    "new, concrete facts, preferences, or events worth remembering. "
+    "You are a memory extractor. From the message(s) below, extract only the new, "
+    "concrete facts, preferences, or events worth remembering. Merge duplicates. "
     "Output one fact per line, as a plain numbered list. "
     "If there is nothing worth remembering, output exactly: - none"
 )
@@ -23,19 +20,20 @@ QUERY_SYSTEM = (
 
 
 class GreedyMemory:
-    """每来一轮都调用 LLM 抽取事实并入库，查询时检索 top-k 后再调用 LLM 作答。"""
-
     def __init__(
         self,
         client,
         model: str,
         embedder,
         novelty_threshold: float | None = None,
+        batch_size: int | None = None,
     ):
         self.client = client
         self.model = model
         self.embedder = embedder
         self.novelty_threshold = novelty_threshold
+        self.batch_size = batch_size
+        self.pending: list[str] = []
         self.skipped_turns = 0
         self.facts: list[str] = []
         self.fact_emb: np.ndarray | None = None
@@ -48,7 +46,7 @@ class GreedyMemory:
         self.llm_calls_query = 0
 
     def add_turn(self, text: str) -> None:
-        # 新颖性触发：若本轮内容与已有记忆高度重复，则跳过 LLM 抽取。
+        # 新颖性门控：与已有记忆高度重复则跳过。
         if self.novelty_threshold is not None and self.facts:
             emb = np.asarray(self.embedder.encode([text])[0], dtype="float32")
             emb = emb / (np.linalg.norm(emb) + 1e-9)
@@ -58,9 +56,26 @@ class GreedyMemory:
             if float((normed @ emb).max()) >= self.novelty_threshold:
                 self.skipped_turns += 1
                 return
+
+        if self.batch_size is not None:
+            self.pending.append(text)
+            if len(self.pending) >= self.batch_size:
+                self._extract(self.pending)
+                self.pending = []
+            return
+
+        self._extract([text])
+
+    def flush(self) -> None:
+        if self.pending:
+            self._extract(self.pending)
+            self.pending = []
+
+    def _extract(self, texts: list[str]) -> None:
+        content = "\n".join(f"- {t}" for t in texts)
         messages = [
             {"role": "system", "content": EXTRACT_SYSTEM},
-            {"role": "user", "content": text},
+            {"role": "user", "content": content},
         ]
         result = chat(self.client, self.model, messages)
         self.build_prompt_tokens += result.prompt_tokens
