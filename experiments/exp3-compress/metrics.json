@@ -1,0 +1,11 @@
+{
+  "experiment": "exp3-compress",
+  "baseline": false,
+  "compared_to": "exp2-batch",
+  "build_tokens": 1790336,
+  "query_tokens": 2068,
+  "precision": 20.0,
+  "llm_calls_build": 1475,
+  "llm_calls_query": 15,
+  "notes": "batch size=5, compress, 15 scenarios, 9143 facts, data=longmemeval_subset.json, LLM-judge scoring"
+}

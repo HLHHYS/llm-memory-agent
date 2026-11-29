@@ -1,0 +1,122 @@
+[
+  {
+    "id": "6a1eabeb",
+    "question": "What was my personal best time in the charity 5K run?",
+    "expected": "25 minutes and 50 seconds (or 25:50)",
+    "answer": "27:12",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "6aeb4375",
+    "question": "How many Korean restaurants have I tried in my city?",
+    "expected": "four",
+    "answer": "four",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "830ce83f",
+    "question": "Where did Rachel move to after her recent relocation?",
+    "expected": "the suburbs",
+    "answer": "Chicago",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "0a995998",
+    "question": "How many items of clothing do I need to pick up or return from a store?",
+    "expected": "3",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "6d550036",
+    "question": "How many projects have I led or am currently leading?",
+    "expected": "2",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "gpt4_59c863d7",
+    "question": "How many model kits have I worked on or bought?",
+    "expected": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+    "answer": "Based on the memory facts, you have worked on or bought these model kits:\n\n1. A 1/24 scale '69 Camaro model kit (owned)\n2. A Tamiya 1/48 Spitfire Mk.V model kit (finished)\n3. A 1/72 scale B-29 bomber model kit (owned)\n4. A Revell F-15 Eagle kit (started, bought in late April)\n5. Both kits from a model show last weekend (two kits, though it's unclear if these overlap with the ones listed above)\n\nSo at minimum, you have worked on or bought **4 distinct named kits**, plus **2 kits from the model show** — potentially **6 total** if those show kits are separate from the others.",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "7161e7e2",
+    "question": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+    "expected": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "c4f10528",
+    "question": "I'm planning to visit Bandung again and I was wondering if you could remind me of the name of that restaurant in Cihampelas Walk that serves a great Nasi Goreng?",
+    "expected": "Miss Bee Providore",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "89527b6b",
+    "question": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+    "expected": "The Plesiosaur had a blue scaly body.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "8a2466db",
+    "question": "Can you recommend some resources where I can learn more about video editing?",
+    "expected": "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.",
+    "answer": "Yes — based on the memory facts, you're learning advanced Premiere Pro video editing settings, and you've also asked about online resources and books on photography techniques and camera maintenance. Those are the relevant resource areas noted.",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "06878be2",
+    "question": "Can you suggest some accessories that would complement my current photography setup?",
+    "expected": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "75832dbd",
+    "question": "Can you recommend some recent publications or conferences that I might find interesting?",
+    "expected": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "e47becba",
+    "question": "What degree did I graduate with?",
+    "expected": "Business Administration",
+    "answer": "Business Administration",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "118b2229",
+    "question": "How long is my daily commute to work?",
+    "expected": "45 minutes each way",
+    "answer": "45 minutes each way",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "51a45a95",
+    "question": "Where did I redeem a $5 coupon on coffee creamer?",
+    "expected": "Target",
+    "answer": "The memory facts say you redeemed the $5 coupon on coffee creamer last Sunday, but they do not specify where you redeemed it. So the answer is unknown.",
+    "correct": false,
+    "substring_match": false
+  }
+]
