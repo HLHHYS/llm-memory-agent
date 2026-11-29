@@ -33,6 +33,16 @@ def main() -> None:
         default=None,
         help="每 K 轮合并成一次抽取调用（批量固化）",
     )
+    parser.add_argument(
+        "--compress",
+        action="store_true",
+        help="压缩式抽取：更短事实 + 保留不同条目、只合并完全重复",
+    )
+    parser.add_argument(
+        "--compared-to",
+        default="exp0-baseline",
+        help="对比的基线实验名（默认 exp0-baseline）",
+    )
     args = parser.parse_args()
 
     def factory(client, model, embedder):
@@ -42,15 +52,18 @@ def main() -> None:
             embedder,
             novelty_threshold=args.gate,
             batch_size=args.batch,
+            compress=args.compress,
         )
 
-    compared_to = "" if args.baseline else "exp0-baseline"
+    compared_to = "" if args.baseline else args.compared_to
+    parts = []
     if args.gate is not None:
-        notes_extra = f"novelty gate={args.gate}"
-    elif args.batch is not None:
-        notes_extra = f"batch size={args.batch}"
-    else:
-        notes_extra = "greedy consolidation"
+        parts.append(f"novelty gate={args.gate}")
+    if args.batch is not None:
+        parts.append(f"batch size={args.batch}")
+    if args.compress:
+        parts.append("compress")
+    notes_extra = ", ".join(parts) if parts else "greedy consolidation"
     run_pipeline(
         experiment_name=args.experiment,
         memory_factory=factory,

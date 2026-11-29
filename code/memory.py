@@ -13,6 +13,14 @@ EXTRACT_SYSTEM = (
     "If there is nothing worth remembering, output exactly: - none"
 )
 
+COMPRESS_SYSTEM = (
+    "You are a memory extractor. From the message(s) below, extract every new, "
+    "concrete fact, preference, or event as an ultra-short clause (subject + key "
+    "detail, no filler words). Keep each distinct item as its own line; only merge "
+    "exact duplicates. Output one clause per line. If there is nothing worth "
+    "remembering, output exactly: - none"
+)
+
 QUERY_SYSTEM = (
     "Answer the question using ONLY the memory facts provided. "
     "If the facts do not contain the answer, reply with exactly 'unknown'."
@@ -27,12 +35,14 @@ class GreedyMemory:
         embedder,
         novelty_threshold: float | None = None,
         batch_size: int | None = None,
+        compress: bool = False,
     ):
         self.client = client
         self.model = model
         self.embedder = embedder
         self.novelty_threshold = novelty_threshold
         self.batch_size = batch_size
+        self.compress = compress
         self.pending: list[str] = []
         self.skipped_turns = 0
         self.facts: list[str] = []
@@ -73,8 +83,9 @@ class GreedyMemory:
 
     def _extract(self, texts: list[str]) -> None:
         content = "\n".join(f"- {t}" for t in texts)
+        system = COMPRESS_SYSTEM if self.compress else EXTRACT_SYSTEM
         messages = [
-            {"role": "system", "content": EXTRACT_SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": content},
         ]
         result = chat(self.client, self.model, messages)
