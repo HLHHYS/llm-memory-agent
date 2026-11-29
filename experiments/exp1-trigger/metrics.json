@@ -1,0 +1,11 @@
+{
+  "experiment": "exp1-trigger",
+  "baseline": false,
+  "compared_to": "exp0-baseline",
+  "build_tokens": 2091589,
+  "query_tokens": 2316,
+  "precision": 26.67,
+  "llm_calls_build": 7350,
+  "llm_calls_query": 15,
+  "notes": "novelty gate=0.9, 15 scenarios, 6100 facts, data=longmemeval_subset.json, LLM-judge scoring"
+}

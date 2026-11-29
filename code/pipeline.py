@@ -94,6 +94,7 @@ def run_pipeline(
                 "judge": cfg["model"],
                 "judge_calls": judge_calls,
                 "judge_tokens": judge_tokens,
+                "skipped_turns": totals["skipped_turns"],
                 "notes_extra": notes_extra,
             },
             ensure_ascii=False,
