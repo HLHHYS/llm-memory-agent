@@ -1,0 +1,122 @@
+[
+  {
+    "id": "6a1eabeb",
+    "question": "What was my personal best time in the charity 5K run?",
+    "expected": "25 minutes and 50 seconds (or 25:50)",
+    "answer": "27:12",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "6aeb4375",
+    "question": "How many Korean restaurants have I tried in my city?",
+    "expected": "four",
+    "answer": "four",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "830ce83f",
+    "question": "Where did Rachel move to after her recent relocation?",
+    "expected": "the suburbs",
+    "answer": "Chicago",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "0a995998",
+    "question": "How many items of clothing do I need to pick up or return from a store?",
+    "expected": "3",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "6d550036",
+    "question": "How many projects have I led or am currently leading?",
+    "expected": "2",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "gpt4_59c863d7",
+    "question": "How many model kits have I worked on or bought?",
+    "expected": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+    "answer": "Based on the memory facts, you have worked on or bought **four** model kits:\n\n1. Revell F-15 Eagle (first model, bought in late April, finished)\n2. 1/72 B-29 kit (acquired at a model show)\n3. 1/24 scale '69 Camaro kit (acquired at a model show, currently working on)\n4. The '69 Camaro model you're working on — this is the same kit as #3, so counting distinct kits gives **three**.\n\nSo the count of distinct model kits is **three**.",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "7161e7e2",
+    "question": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+    "expected": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "c4f10528",
+    "question": "I'm planning to visit Bandung again and I was wondering if you could remind me of the name of that restaurant in Cihampelas Walk that serves a great Nasi Goreng?",
+    "expected": "Miss Bee Providore",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "89527b6b",
+    "question": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+    "expected": "The Plesiosaur had a blue scaly body.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "8a2466db",
+    "question": "Can you recommend some resources where I can learn more about video editing?",
+    "expected": "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.",
+    "answer": "Yes — based on your interest in Adobe Premiere Pro and its advanced settings, you could look for online courses or tutorials specifically focused on Premiere Pro advanced features. Since you also want to create a cinematic look for your videos, resources on cinematic color grading and editing techniques in Premiere Pro would be relevant.",
+    "correct": true,
+    "substring_match": false
+  },
+  {
+    "id": "06878be2",
+    "question": "Can you suggest some accessories that would complement my current photography setup?",
+    "expected": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+    "answer": "Based on the memory facts, I can suggest a few things: a more comfortable and durable camera bag designed for Sony cameras, and a case or pouch to protect your Godox V1 flash. Beyond those, the facts don't contain enough information about your current setup to recommend other accessories.\n\nunknown",
+    "correct": true,
+    "substring_match": false
+  },
+  {
+    "id": "75832dbd",
+    "question": "Can you recommend some recent publications or conferences that I might find interesting?",
+    "expected": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.",
+    "answer": "unknown",
+    "correct": false,
+    "substring_match": false
+  },
+  {
+    "id": "e47becba",
+    "question": "What degree did I graduate with?",
+    "expected": "Business Administration",
+    "answer": "Business Administration",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "118b2229",
+    "question": "How long is my daily commute to work?",
+    "expected": "45 minutes each way",
+    "answer": "45 minutes each way.",
+    "correct": true,
+    "substring_match": true
+  },
+  {
+    "id": "51a45a95",
+    "question": "Where did I redeem a $5 coupon on coffee creamer?",
+    "expected": "Target",
+    "answer": "You redeemed the $5 coupon on coffee creamer last Sunday, and you found it in your email inbox unexpectedly.",
+    "correct": false,
+    "substring_match": false
+  }
+]
