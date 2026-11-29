@@ -146,3 +146,84 @@ class GreedyMemory:
             "num_facts": len(self.facts),
             "skipped_turns": self.skipped_turns,
         }
+
+
+RAW_QUERY_SYSTEM = (
+    "Answer the question using ONLY the conversation excerpts provided below. "
+    "If they do not contain the answer, reply with exactly 'unknown'."
+)
+
+
+class RawMemory:
+    """检索式记忆：不做抽取，直接存原始轮次，查询时检索原文作答。
+
+    构建阶段零 LLM 调用（build token = 0），省掉"抽取丢信息"的问题，
+    代价是查询时要把检索到的原文喂给 LLM。
+    """
+
+    def __init__(self, client, model: str, embedder, top_k: int = 5):
+        self.client = client
+        self.model = model
+        self.embedder = embedder
+        self.top_k = top_k
+        self.turns: list[str] = []
+        self.turn_emb: np.ndarray | None = None
+
+        self.query_prompt_tokens = 0
+        self.query_completion_tokens = 0
+        self.llm_calls_query = 0
+
+    @property
+    def facts(self) -> list[str]:
+        return self.turns
+
+    def add_turn(self, text: str) -> None:
+        emb = np.asarray(self.embedder.encode([text])[0], dtype="float32")
+        if self.turn_emb is None:
+            self.turn_emb = emb[None, :]
+        else:
+            self.turn_emb = np.vstack([self.turn_emb, emb])
+        self.turns.append(text)
+
+    def flush(self) -> None:
+        return None
+
+    def retrieve(self, question: str) -> list[str]:
+        if not self.turns:
+            return []
+        q = np.asarray(self.embedder.encode([question])[0], dtype="float32")
+        q = q / (np.linalg.norm(q) + 1e-9)
+        emb = self.turn_emb / (
+            np.linalg.norm(self.turn_emb, axis=1, keepdims=True) + 1e-9
+        )
+        scores = emb @ q
+        idx = np.argsort(-scores)[: min(self.top_k, len(self.turns))]
+        return [self.turns[i] for i in idx]
+
+    def query(self, question: str) -> str:
+        excerpts = self.retrieve(question)
+        context = "\n---\n".join(excerpts) if excerpts else "(empty memory)"
+        messages = [
+            {"role": "system", "content": RAW_QUERY_SYSTEM},
+            {
+                "role": "user",
+                "content": (
+                    f"Conversation excerpts:\n{context}\n\nQuestion: {question}"
+                ),
+            },
+        ]
+        result = chat(self.client, self.model, messages)
+        self.query_prompt_tokens += result.prompt_tokens
+        self.query_completion_tokens += result.completion_tokens
+        self.llm_calls_query += 1
+        return result.text
+
+    def stats(self) -> dict:
+        return {
+            "build_tokens": 0,
+            "query_tokens": self.query_prompt_tokens + self.query_completion_tokens,
+            "llm_calls_build": 0,
+            "llm_calls_query": self.llm_calls_query,
+            "num_facts": len(self.turns),
+            "skipped_turns": 0,
+        }

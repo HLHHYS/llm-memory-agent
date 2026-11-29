@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 
-from memory import GreedyMemory
+from memory import GreedyMemory, RawMemory
 from pipeline import run_pipeline
 
 
@@ -43,9 +43,22 @@ def main() -> None:
         default="exp0-baseline",
         help="对比的基线实验名（默认 exp0-baseline）",
     )
+    parser.add_argument(
+        "--raw",
+        action="store_true",
+        help="检索式记忆：不抽取，直接存原文轮次",
+    )
+    parser.add_argument(
+        "--top-k",
+        type=int,
+        default=5,
+        help="查询时检索的条目数（默认 5）",
+    )
     args = parser.parse_args()
 
     def factory(client, model, embedder):
+        if args.raw:
+            return RawMemory(client, model, embedder, top_k=args.top_k)
         return GreedyMemory(
             client,
             model,
@@ -57,6 +70,8 @@ def main() -> None:
 
     compared_to = "" if args.baseline else args.compared_to
     parts = []
+    if args.raw:
+        parts.append(f"raw retrieval, top_k={args.top_k}")
     if args.gate is not None:
         parts.append(f"novelty gate={args.gate}")
     if args.batch is not None:

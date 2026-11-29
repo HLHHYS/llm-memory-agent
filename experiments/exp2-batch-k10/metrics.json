@@ -1,0 +1,11 @@
+{
+  "experiment": "exp2-batch-k10",
+  "baseline": false,
+  "compared_to": "exp0-baseline",
+  "build_tokens": 1691385,
+  "query_tokens": 2912,
+  "precision": 33.33,
+  "llm_calls_build": 742,
+  "llm_calls_query": 15,
+  "notes": "batch size=10, 15 scenarios, 4051 facts, data=longmemeval_subset.json, LLM-judge scoring"
+}
