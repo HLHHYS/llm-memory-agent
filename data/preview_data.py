@@ -24,7 +24,7 @@ def show_instance(ex: dict, index: int) -> None:
     print("question_type:", ex.get("question_type"))
     print("question:", ex.get("question"))
     print("answer:", ex.get("answer"))
-    sessions = ex.get("haystack_sessions", [])
+    sessions = ex.get("sessions") or ex.get("haystack_sessions", [])
     print(f"会话数: {len(sessions)}  总轮数: {sum(len(s) for s in sessions)}")
     shown = 0
     for si, sess in enumerate(sessions):
