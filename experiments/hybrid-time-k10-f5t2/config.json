@@ -1,0 +1,8 @@
+{
+  "facts": "experiments\\exp2-batch-k10\\facts.json",
+  "facts_k": 5,
+  "turns_k": 2,
+  "lam": 0.05,
+  "model": "deepseek-chat",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+}
