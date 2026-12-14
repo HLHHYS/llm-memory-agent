@@ -94,6 +94,7 @@ def main() -> None:
     parser.add_argument("--facts-k", type=int, default=5)
     parser.add_argument("--turns-k", type=int, default=2)
     parser.add_argument("--lam", type=float, default=0.05)
+    parser.add_argument("--name", default=None)
     args = parser.parse_args()
 
     scenarios, _ = resolve_input()
@@ -103,7 +104,7 @@ def main() -> None:
     client = make_client(cfg)
     embedder = make_embedder(cfg["embedding_model"])
 
-    name = f"hybrid-time-f{args.facts_k}t{args.turns_k}-lam{args.lam}"
+    name = args.name or f"hybrid-time-f{args.facts_k}t{args.turns_k}-lam{args.lam}"
     correct = 0
     total = 0
     query_tokens = 0
@@ -146,6 +147,7 @@ def main() -> None:
     (out_dir / "config.json").write_text(
         json.dumps(
             {
+                "facts": args.facts,
                 "facts_k": args.facts_k,
                 "turns_k": args.turns_k,
                 "lam": args.lam,
