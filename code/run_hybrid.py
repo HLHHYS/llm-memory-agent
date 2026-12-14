@@ -1,9 +1,9 @@
 """混合检索：top-k 事实 + top-k 原文轮次，一起交给 LLM 作答。
 
 只复用已有实验抽取到的事实，不重新抽取（构建 token = 0）。
+支持一次扫描多个 turns_k：
 
-用法（在仓库根目录）：
-    python code/run_hybrid.py --facts experiments/exp0-baseline/facts.json --facts-k 5 --turns-k 3
+    python code/run_hybrid.py --facts experiments/exp0-baseline/facts.json --facts-k 5 --turns-k 1 2 3
 """
 
 from __future__ import annotations
@@ -77,22 +77,16 @@ class HybridMemory:
         return result.text
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="混合检索（事实 + 原文）")
-    parser.add_argument("--facts", default="experiments/exp0-baseline/facts.json")
-    parser.add_argument("--facts-k", type=int, default=5)
-    parser.add_argument("--turns-k", type=int, default=3)
-    parser.add_argument("--name", default=None)
-    args = parser.parse_args()
-
-    scenarios, _ = resolve_input()
-    facts_data = json.loads(Path(args.facts).read_text(encoding="utf-8"))
-    facts_by_id = {item["id"]: item["facts"] for item in facts_data}
-    cfg = load_config()
-    client = make_client(cfg)
-    embedder = make_embedder(cfg["embedding_model"])
-
-    name = args.name or f"hybrid-f{args.facts_k}t{args.turns_k}"
+def run_one(
+    scenarios,
+    facts_by_id,
+    cfg,
+    client,
+    embedder,
+    facts_k: int,
+    turns_k: int,
+) -> None:
+    name = f"hybrid-f{facts_k}t{turns_k}"
     correct = 0
     total = 0
     query_tokens = 0
@@ -108,7 +102,7 @@ def main() -> None:
         for item in scenario["qa"]:
             question = str(item["question"])
             expected = str(item["answer"])
-            answer = memory.query(question, args.facts_k, args.turns_k, client, cfg["model"])
+            answer = memory.query(question, facts_k, turns_k, client, cfg["model"])
             ok, _ = judge_correct(client, cfg["model"], question, expected, answer)
             correct += int(ok)
             total += 1
@@ -134,9 +128,8 @@ def main() -> None:
     (out_dir / "config.json").write_text(
         json.dumps(
             {
-                "facts": args.facts,
-                "facts_k": args.facts_k,
-                "turns_k": args.turns_k,
+                "facts_k": facts_k,
+                "turns_k": turns_k,
                 "model": cfg["model"],
                 "embedding_model": cfg["embedding_model"],
             },
@@ -156,10 +149,28 @@ def main() -> None:
             precision=round(precision, 2),
             llm_calls_build=0,
             llm_calls_query=calls,
-            notes=f"hybrid: facts_k={args.facts_k}, turns_k={args.turns_k}, cached facts from {args.facts}",
+            notes=f"hybrid: facts_k={facts_k}, turns_k={turns_k}, cached facts",
         ),
     )
     print(f"{name}: precision={precision:.2f}% ({correct}/{total}), query_tokens={query_tokens}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="混合检索（事实 + 原文）")
+    parser.add_argument("--facts", default="experiments/exp0-baseline/facts.json")
+    parser.add_argument("--facts-k", type=int, default=5)
+    parser.add_argument("--turns-k", nargs="+", type=int, default=[3])
+    args = parser.parse_args()
+
+    scenarios, _ = resolve_input()
+    facts_data = json.loads(Path(args.facts).read_text(encoding="utf-8"))
+    facts_by_id = {item["id"]: item["facts"] for item in facts_data}
+    cfg = load_config()
+    client = make_client(cfg)
+    embedder = make_embedder(cfg["embedding_model"])
+
+    for turns_k in args.turns_k:
+        run_one(scenarios, facts_by_id, cfg, client, embedder, args.facts_k, turns_k)
 
 
 if __name__ == "__main__":
