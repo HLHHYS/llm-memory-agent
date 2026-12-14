@@ -1,0 +1,107 @@
+[
+  {
+    "id": "6a1eabeb",
+    "question": "What was my personal best time in the charity 5K run?",
+    "expected": "25 minutes and 50 seconds (or 25:50)",
+    "answer": "27:12",
+    "correct": false
+  },
+  {
+    "id": "6aeb4375",
+    "question": "How many Korean restaurants have I tried in my city?",
+    "expected": "four",
+    "answer": "Four.",
+    "correct": true
+  },
+  {
+    "id": "830ce83f",
+    "question": "Where did Rachel move to after her recent relocation?",
+    "expected": "the suburbs",
+    "answer": "Chicago",
+    "correct": false
+  },
+  {
+    "id": "0a995998",
+    "question": "How many items of clothing do I need to pick up or return from a store?",
+    "expected": "3",
+    "answer": "Based on the memory facts, you have a navy blue blazer at the dry cleaner that you still need to pick up. That is the only specific item mentioned for pickup or return, so the answer is **1**.",
+    "correct": false
+  },
+  {
+    "id": "6d550036",
+    "question": "How many projects have I led or am currently leading?",
+    "expected": "2",
+    "answer": "Based on the memory facts, I can identify these projects the user has led or is leading:\n\n1. A high-priority project completed two months ahead of schedule (comprehensive market analysis for a new product launch)\n2. A Marketing Research class project (led the data analysis team)\n3. Leading their team of five engineers (current team leadership)\n4. A solo project for a Data Mining class\n5. A planned next project combining wood and stone\n\nThat gives **5** projects.",
+    "correct": false
+  },
+  {
+    "id": "gpt4_59c863d7",
+    "question": "How many model kits have I worked on or bought?",
+    "expected": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+    "answer": "Based on the memory facts, the model kits mentioned are:\n\n1. Revell F-15 Eagle (first kit, bought on a whim, recently finished)\n2. Tamiya 1/48 scale Spitfire Mk.V (recently completed)\n3. 1/72 B-29 kit (acquired at a model show, currently building)\n4. 1/24 scale '69 Camaro kit (acquired at a model show, currently building)\n\nThat's **4 model kits** worked on or bought.",
+    "correct": false
+  },
+  {
+    "id": "7161e7e2",
+    "question": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+    "expected": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+    "answer": "unknown",
+    "correct": false
+  },
+  {
+    "id": "c4f10528",
+    "question": "I'm planning to visit Bandung again and I was wondering if you could remind me of the name of that restaurant in Cihampelas Walk that serves a great Nasi Goreng?",
+    "expected": "Miss Bee Providore",
+    "answer": "unknown",
+    "correct": false
+  },
+  {
+    "id": "89527b6b",
+    "question": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+    "expected": "The Plesiosaur had a blue scaly body.",
+    "answer": "unknown",
+    "correct": false
+  },
+  {
+    "id": "8a2466db",
+    "question": "Can you recommend some resources where I can learn more about video editing?",
+    "expected": "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.",
+    "answer": "unknown",
+    "correct": false
+  },
+  {
+    "id": "06878be2",
+    "question": "Can you suggest some accessories that would complement my current photography setup?",
+    "expected": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+    "answer": "Based on the memory facts, you own a Sony A7R IV camera and a Sony 24-70mm f/2.8 lens, and you're considering upgrading your camera bag for something more comfortable and durable. You're also looking for cases or pouches to protect your new flash. Those are the accessory-related details available — I don't have enough information to suggest specific accessories beyond what you've already mentioned.",
+    "correct": false
+  },
+  {
+    "id": "75832dbd",
+    "question": "Can you recommend some recent publications or conferences that I might find interesting?",
+    "expected": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.",
+    "answer": "Dr. Stefano V. Albrecht's research at the University of Edinburgh aligns with your goals, and you aim to publish at NeurIPS, CVPR, ICML, ICLR, and ICCV — those are the conferences referenced in the memory facts. I don't have specific recent publications to recommend beyond that.",
+    "correct": false
+  },
+  {
+    "id": "e47becba",
+    "question": "What degree did I graduate with?",
+    "expected": "Business Administration",
+    "answer": "Business Administration.",
+    "correct": true
+  },
+  {
+    "id": "118b2229",
+    "question": "How long is my daily commute to work?",
+    "expected": "45 minutes each way",
+    "answer": "45 minutes each way.",
+    "correct": true
+  },
+  {
+    "id": "51a45a95",
+    "question": "Where did I redeem a $5 coupon on coffee creamer?",
+    "expected": "Target",
+    "answer": "The memory facts say the user redeemed a $5 coupon on coffee creamer last Sunday, but they do not specify where it was redeemed. So the answer is unknown.",
+    "correct": false
+  }
+]

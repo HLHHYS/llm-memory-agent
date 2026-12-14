@@ -1,0 +1,6 @@
+{
+  "facts": "experiments\\exp0-baseline\\facts.json",
+  "top_k": 10,
+  "model": "deepseek-chat",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+}
