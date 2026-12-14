@@ -1,0 +1,11 @@
+{
+  "experiment": "hybrid-time-f5t2-lam0.05",
+  "baseline": false,
+  "compared_to": "hybrid-f5t2",
+  "build_tokens": 0,
+  "query_tokens": 9850,
+  "precision": 60.0,
+  "llm_calls_build": 0,
+  "llm_calls_query": 15,
+  "notes": "time-aware hybrid: facts_k=5, turns_k=2, lam=0.05"
+}

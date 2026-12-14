@@ -1,0 +1,107 @@
+[
+  {
+    "id": "6a1eabeb",
+    "question": "What was my personal best time in the charity 5K run?",
+    "expected": "25 minutes and 50 seconds (or 25:50)",
+    "answer": "25:50",
+    "correct": true
+  },
+  {
+    "id": "6aeb4375",
+    "question": "How many Korean restaurants have I tried in my city?",
+    "expected": "four",
+    "answer": "4",
+    "correct": true
+  },
+  {
+    "id": "830ce83f",
+    "question": "Where did Rachel move to after her recent relocation?",
+    "expected": "the suburbs",
+    "answer": "Rachel moved back to the suburbs.",
+    "correct": true
+  },
+  {
+    "id": "0a995998",
+    "question": "How many items of clothing do I need to pick up or return from a store?",
+    "expected": "3",
+    "answer": "1",
+    "correct": false
+  },
+  {
+    "id": "6d550036",
+    "question": "How many projects have I led or am currently leading?",
+    "expected": "2",
+    "answer": "unknown",
+    "correct": false
+  },
+  {
+    "id": "gpt4_59c863d7",
+    "question": "How many model kits have I worked on or bought?",
+    "expected": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+    "answer": "Based on the memory facts and conversation excerpts, the distinct model kits mentioned are:\n\n1. 1/72 B-29 kit (fact 2)\n2. 1/24 scale '69 Camaro kit (fact 2)\n3. Revell F-15 Eagle (fact 298 / turn 327)\n4. Tamiya 1/48 scale Spitfire Mk.V (fact 363)\n\nFinal count: 4",
+    "correct": false
+  },
+  {
+    "id": "7161e7e2",
+    "question": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+    "expected": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+    "answer": "Admon was on the 8 am–4 pm (Day Shift) on Sunday.",
+    "correct": true
+  },
+  {
+    "id": "c4f10528",
+    "question": "I'm planning to visit Bandung again and I was wondering if you could remind me of the name of that restaurant in Cihampelas Walk that serves a great Nasi Goreng?",
+    "expected": "Miss Bee Providore",
+    "answer": "Miss Bee Providore.",
+    "correct": true
+  },
+  {
+    "id": "89527b6b",
+    "question": "I'm going back to our previous conversation about the children's book on dinosaurs. Can you remind me what color was the scaly body of the Plesiosaur in the image?",
+    "expected": "The Plesiosaur had a blue scaly body.",
+    "answer": "The Plesiosaur had a blue scaly body.",
+    "correct": true
+  },
+  {
+    "id": "8a2466db",
+    "question": "Can you recommend some resources where I can learn more about video editing?",
+    "expected": "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software.",
+    "answer": "Yes. Based on the conversation, recommended resources for learning more about video editing with Adobe Premiere Pro include:\n\n- Adobe Premiere Pro's official documentation and tutorials\n- YouTube channels such as Premiere Bro, Video Copilot, and Adobe Creative Cloud\n- Online courses on platforms like Udemy, LinkedIn Learning, and Skillshare\n- Premiere Pro communities and forums, such as Reddit's r/premierepro and Adobe's Premiere Pro forum",
+    "correct": true
+  },
+  {
+    "id": "06878be2",
+    "question": "Can you suggest some accessories that would complement my current photography setup?",
+    "expected": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear.",
+    "answer": "Based on the memory facts and conversation excerpts, I don't have information about your current photography setup or specific accessories to recommend. The provided context mentions you're a Sony camera user considering a camera bag upgrade, and separately that you're looking for cases or pouches to protect a new flash—but there's no complete list of your current gear to base accessory suggestions on.\n\nunknown",
+    "correct": false
+  },
+  {
+    "id": "75832dbd",
+    "question": "Can you recommend some recent publications or conferences that I might find interesting?",
+    "expected": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested in general AI topics or those unrelated to healthcare.",
+    "answer": "unknown",
+    "correct": false
+  },
+  {
+    "id": "e47becba",
+    "question": "What degree did I graduate with?",
+    "expected": "Business Administration",
+    "answer": "Business Administration",
+    "correct": true
+  },
+  {
+    "id": "118b2229",
+    "question": "How long is my daily commute to work?",
+    "expected": "45 minutes each way",
+    "answer": "Your daily commute takes 45 minutes each way.",
+    "correct": true
+  },
+  {
+    "id": "51a45a95",
+    "question": "Where did I redeem a $5 coupon on coffee creamer?",
+    "expected": "Target",
+    "answer": "unknown",
+    "correct": false
+  }
+]
