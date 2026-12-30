@@ -29,4 +29,6 @@ reproduce.ps1 # 一键复现入口
 
 ## 课程报告
 
-完整课程报告见 [docs/course-report.md](docs/course-report.md)。
+完整课程报告见 [docs/course-report.docx](docs/course-report.docx)。
+
+期末汇报 PPT 见 [docs/期末汇报.pptx](docs/期末汇报.pptx)。
